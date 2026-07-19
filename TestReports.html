@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Kian International</title>
+  <link rel="stylesheet" href="style.css">
+<style>
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #f9f9f9;
+}
+
+
+
+.top-bar .left {
+  background-color:  rgb(91, 141, 207);
+  width: 190px;
+   height: 40px;
+}
+.gallery-section {
+  padding: 15px 40px 40px; /* space for fixed top-bar */
+  text-align: center;
+  background-color: rgb(255, 255, 255);
+}
+
+.gallery-section h1 {
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* --- GALLERY GRID --- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 70px;
+  justify-items: center;
+}
+
+/* --- GALLERY IMAGES --- */
+.gallery-item {
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* On hover zoom image slightly */
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+/* Responsive for mobile */
+@media (max-width: 600px) {
+  .gallery-section {
+    padding: 30px 10px 25px;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+  }
+}
+/* ===== FIX PROFILE PAGE FULL-WIDTH ON MOBILE ===== */
+@media (max-width: 768px) {
+
+
+  body, html {
+    width: 100%;
+  }
+
+ /* --- TOP BAR RESPONSIVE --- */
+  .top-bar {
+    padding: 2px 5px;
+    flex-direction: row;
+    gap: 2px;
+    height: 20px;
+    text-align: center;
+  }
+
+  .top-bar .dropbtn {
+    font-size: 8px;
+  }
+
+  .top-bar .left {
+    height: 18px;
+    width: 180px;
+  }
+
+   .top-bar .middle {
+    flex-direction: row;
+    gap: 2px;
+    font-size: 6px;
+  }
+
+  .top-bar .right {
+    width: 180px;
+    height: 18px;
+  }
+
+  .top-bar a , .top-bar span {
+    font-size: 6px;
+  }
+
+  /* Hide hover dropdowns on mobile */
+  .top-bar .dropdown-content {
+    position: static;
+    width: 100%;
+    background-color: rgba(20,20,20,0.95);
+  }
+
+  /* --- NAVBAR RESPONSIVE --- */
+  .main-nav {
+    height: 30px;
+    padding: 5px 10px;
+  }
+
+  .logo img {
+
+    height: 30px;
+    width: 30px;
+  }
+  .logo {
+    gap: 5px;
+    width: 350px;
+    height: 15px;
+  }
+
+  .logo h2 p {
+    flex-direction: row;
+    align-items: center;
+    display: flex;
+  }
+
+  .logo h2 {
+    font-size: 8px;
+    margin-bottom: 2px;
+  }
+
+  .logo p {
+    font-size: 6px;
+  }
+
+
+  .nav-links {
+    margin-left: 15px;   
+    width: 250px;
+    height: 5px;
+    background: #141414;
+    flex-direction: row;
+    padding: 10px 5px;
+    gap: 10px;
+    transition: 0.4s ease;
+  }
+
+
+  /* Links under mobile menu */
+  .nav-links a,
+  .nav-links .dropbtn {
+    font-size: 6px;
+    padding: 10px 0;
+    width: 100%;
+    display: block;
+  }
+
+  /* Dropdown inside mobile nav */
+  .dropdown-content {
+    position: relative !important;
+    top: 0;
+    left: 0;
+    background: #222 !important;
+    width: 100%;
+    border-radius: 0;
+    display: none;
+  }
+
+  .dropdown.active .dropdown-content {
+    display: block !important;
+  }
+
+  /* Sub-dropdown same as mobile drop */
+  .sub-dropdown-content {
+    position: relative !important;
+    left: 0 !important;
+    background: #333 !important;
+    display: none;
+  }
+
+  .dropdown-sub.active .sub-dropdown-content {
+    display: block !important;
+  }
+
+  .footer {
+    padding: 40px 20px 20px;
+    background-color: #141414;
+  }
+
+  .footer-column ul li a {
+    font-size: 10px;
+  }
+
+  .footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+.footer-column {
+    flex: 1 1 20px;
+    min-width: 80px;
+}
+
+  .footer-bottom {
+    margin-top: 20px;
+  }
+
+  .footer-column h3 {
+    font-size: 10px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+}
+
+.footer-column ul li {
+  font-size: 10px;
+}
+
+}
+</style>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+<body>
+
+    <header class="navbar">
+    <div class="top-bar">
+      <div class="left">
+    <div class="dropdown">
+      <span class="dropbtn">GET QUOTE  ▾</span>
+      <div class="dropdown-content">
+       <a href="#">Crushed Aggregates 10mm</a>
+            <a href="#">Crushed Aggregates 20mm</a>
+            <a href="#">Crushed Aggregates 30mm</a>
+            <a href="#">Crushed Aggregates 40mm</a>
+            <a href="#">Crushed Aggregates 60mm</a>
+            <a href="#">Crushed stone 0–5mm / Dust 6mm Pure</a>
+      </div>
+    </div>
+      </div>
+      <div class="middle">
+      <a href="tel:+919909726139">📞 +91-9909726139</a>
+        <a href="palak@kianinternational.in">✉ palak@kianinternational.in</a>
+        <span>🕘 Mon–Sat: 10AM-7:00 PM </span>
+      </div>
+      <div class="right dropdown">
+        <span class="dropbtn">Branch Office ▾</span>
+        <div class="dropdown-content">
+            <a href="#">GUJARAT</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-nav">
+      <div class="logo">
+        <img src="images/IMG-20251105-WA0036.jpg" alt="Company Logo">
+        <h2>KIAN INTERNATIONAL</h2>
+        <p>Aggregate Mining and Exports</p>
+      </div>
+
+      <nav class="nav-links">
+        <span><a href="index.html">Home</a></span>
+        <span><a href="profile.html"  style="color: beige; text-decoration: none;">Profile</a></span>
+        <div class="dropdown">
+        <span class="dropbtn"><a href="#" style="color: beige; text-decoration: none;">Export ▾</a></span>
+        <div class="dropdown-content">
+            <div class="dropdown-sub">
+          <button class="sub-dropbtn">Aggregate Products </button>
+          <div class="sub-dropdown-content">
+            <a href="#">Crushed Aggregates 10mm</a>
+            <a href="#">Crushed Aggregates 20mm</a>
+            <a href="#">Crushed Aggregates 30mm</a>
+            <a href="#">Crushed Aggregates 40mm</a>
+            <a href="#">Crushed Aggregates 60mm</a>
+            <a href="#">Crushed stone 0–5mm / Dust 6mm Pure</a>
+          </div>
+        </div>
+         <div class="dropdown-sub">
+          <button class="sub-dropbtn">China Clay</button>
+          <div class="sub-dropdown-content">
+            <a href="#">Silica Sand</a>
+            <a href="#">Clay</a>
+            <a href="#">Lumps</a>
+          </div>
+        </div>
+         <span> <a href="#">Test Report</a></span>
+      </div>
+    </div>
+        <div class="dropdown">
+          <span class="dropbtn">Gallery ▾</span>
+          <div class="dropdown-content">
+            <a href="galimg.html">Image Gallery</a>
+            <a href="#">Video Gallery</a>
+          </div>
+        </div>
+        <span><a href="contact.html">Contacts</a></span>
+      </nav>
+    </div>
+  </header>
+
+
+  <section class="gallery-section">
+    <h1>Our Test Reports </h1>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="images/IMG-20251105-WA0023.jpg" alt="Image 1"></div>
+      <div class="gallery-item"><img src="images/IMG-20251105-WA0024.jpg" alt="Image 2"></div>
+      <div class="gallery-item"><img src="images/IMG-20251105-WA0025.jpg" alt="Image 3"></div>
+      <div class="gallery-item"><img src="images/IMG-20251105-WA0026.jpg" alt="Image 4"></div>
+      <div class="gallery-item"><img src="images/IMG-20251105-WA0027.jpg" alt="Image 5"></div>
+      <div class="gallery-item"><img src="images/IMG-20251105-WA0028.jpg" alt="Image 6"></div>
+      <div class="gallery-item"><img src="images/IMG-20251105-WA0029.jpg" alt="Image 7"></div>
+    </div>
+  </section>
+
+    <footer class="footer">
+    <div class="footer-container">
+
+      <div class="footer-column">
+        <h3>USEFUL LINKS</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Facilities</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>VALUE ADD SERVICES</h3>
+        <ul>
+          <li><a href="#">Insurance</a></li>
+          <li><a href="#">Consultation</a></li>
+          <li><a href="#">Warehousing & Distribution</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>SERVICES</h3>
+        <ul>
+          <li><a href="#">Ocean Freight</a></li>
+          <li><a href="#">Air Freight</a></li>
+          <li><a href="#">Custom Clearances</a></li>
+          <li><a href="#">Surface Transport</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>GET IN TOUCH</h3>
+        <ul class="contact-info" style="color: rgb(237, 241, 245);">
+          <li>Plot No. 26, Sector 1A<br>
+              Hotel Natraj Building, Gandhidham,<br>
+              Kutch (Gujarat) India</li>
+          <li><i class="fa fa-phone"></i> <a href="tel:+919909726139">📞 +91-9909726139</a></li>
+          <li><i class="fa fa-envelope"></i> <a href="mailto:palak@kianinternational.in">✉palak@kianinternational.in</a></li>
+          <li>Mon – Sat: 10AM – 7PM</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>Copyright © 2025 KIAN INTERNATIONAL LLP . All Rights Reserved®️</p>
+    </div>
+  </footer>
+
+</body>
+</html>
